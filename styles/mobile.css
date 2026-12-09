@@ -17,7 +17,7 @@
         --mobile-header-inset: var(--mobile-gutter);
         --mobile-header-icon-size: clamp(17px, calc(2vw + 10px), 24px);
         --mobile-header-icon-gap: clamp(5px, calc(4vw - 9px), 22px);
-        --mobile-header-actions-width: calc(4 * var(--mobile-header-icon-size) + 3 * var(--mobile-header-icon-gap));
+        --mobile-header-actions-width: calc(3 * var(--mobile-header-icon-size) + 2 * var(--mobile-header-icon-gap));
         min-height: 70px;
         padding-inline: var(--mobile-header-inset);
     }
@@ -36,24 +36,171 @@
         object-fit: cover;
     }
 
-    .header-actions {
+    body > header .header-actions {
         gap: var(--mobile-header-icon-gap);
     }
 
-    body > header .header-actions > .icon-button,
-    body > header .header-actions > .icon-button img {
+    body > header .header-actions > a.icon-button,
+    body > header .header-actions > a.icon-button img {
         width: var(--mobile-header-icon-size);
         height: var(--mobile-header-icon-size);
     }
 
-    body > header .header-search {
-        width: min(360px, calc(100vw - 2 * var(--mobile-gutter) - 16px));
-        z-index: 5;
+    body > header .header-actions > .header-search-trigger,
+    body > header .header-actions > #header-search {
+        display: none;
+    }
+
+    /* 메뉴를 열 때 스크롤바 공간을 보존해 768px 경계에서 레이아웃 전환을 막는다. */
+    @supports (scrollbar-gutter: stable) {
+        html.site-menu-open {
+            scrollbar-gutter: stable;
+        }
+
+        .site-menu-open body {
+            padding-inline-end: 0;
+        }
+    }
+
+    .site-menu {
+        --site-menu-close-size: 44px;
+        --site-menu-close-gap: 16px;
+        --site-menu-top: 20px;
+        --site-menu-panel-width: min(300px, calc(100% - var(--site-menu-close-size) - var(--site-menu-close-gap) - 8px));
+    }
+
+    .site-menu .site-menu-panel {
+        width: var(--site-menu-panel-width);
+        padding: var(--site-menu-top) 24px 28px;
+        overflow-x: hidden;
+    }
+
+    .site-menu .site-menu-header {
+        grid-template-columns: 44px minmax(0, 1fr);
+        min-height: 44px;
+        margin-bottom: 20px;
+    }
+
+    .site-menu .site-menu-logo {
+        justify-self: end;
+    }
+
+    .site-menu .site-menu-logo img {
+        max-width: 100%;
+    }
+
+    .site-menu .site-menu-header > .site-menu-close {
+        display: none;
+    }
+
+    .site-menu .site-menu-close--outside {
+        display: block;
+        inset-block-start: var(--site-menu-top);
+        inset-inline-start: calc(var(--site-menu-panel-width) + var(--site-menu-close-gap));
+        width: var(--site-menu-close-size);
+        height: var(--site-menu-close-size);
+        color: var(--secondary-900);
+        animation: site-menu-dim 300ms ease both;
+    }
+
+    .site-menu.is-closing .site-menu-close--outside {
+        animation-name: site-menu-dim-out;
+    }
+
+    .site-menu .site-menu-close--outside::before,
+    .site-menu .site-menu-close--outside::after {
+        inset-inline-start: 7px;
+        width: 30px;
+        height: 2px;
+    }
+
+    .site-menu .site-menu-search {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        justify-items: start;
+    }
+
+    .site-menu .site-menu-search img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .site-menu .site-menu-search-form {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 300ms ease, opacity 300ms ease;
+    }
+
+    .site-menu .site-menu-search-form:not([inert]) {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    .site-menu-search-clip {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .site-menu-search-field {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 46px;
+        margin-bottom: 22px;
+        padding-inline: 14px;
+        border: 1px solid var(--acolor-zinc-3-bg);
+        border-radius: 9999px;
+        background: var(--surface-white);
+    }
+
+    .site-menu-search-field input {
+        flex: 1;
+        min-width: 0;
+        padding: 4px 0;
+        border: 0;
+        background: transparent;
+        appearance: none;
+        font: inherit;
+        font-size: 16px;
+        letter-spacing: var(--tracking-korean);
+    }
+
+    .site-menu-search-field .icon-button {
+        flex: 0 0 24px;
+        height: 36px;
+    }
+
+    .site-menu-search-field .icon-button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .site-menu .site-menu-search-form {
+            transition: none;
+        }
+
+        .site-menu[open] .site-menu-panel,
+        .site-menu .site-menu-close--outside {
+            animation: none;
+        }
+    }
+
+    .site-menu .site-menu-list {
+        gap: 20px;
     }
 
     .hero {
         margin-top: 0;
         --hero-width: 100%;
+        border-radius: 0;
+    }
+
+    .hero .hero-artwork,
+    .hero .hero-artwork-clip {
+        border-radius: 0;
     }
 
     .hero .hero-slide {
@@ -235,8 +382,38 @@
         white-space: normal;
     }
 
-    .product-card .product-actions {
+    .product-media > .product-actions-trigger {
+        position: absolute;
+        inset: 0;
+        display: block;
+    }
+
+    .product-actions-trigger:focus-visible {
+        outline-offset: -3px;
+    }
+
+    .product-card .product-media .product-actions {
         gap: clamp(8px, 2.604vw, 20px);
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease, visibility 0s linear 220ms;
+    }
+
+    .product-card.is-actions-open .product-media .product-actions {
+        visibility: visible;
+        opacity: 1;
+        transition-delay: 0s;
+    }
+
+    .product-card.is-actions-open .product-actions .icon-button {
+        pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .product-card .product-media .product-actions {
+            transition: none;
+        }
     }
 
     .product-card .product-actions .icon-button {
@@ -446,6 +623,10 @@
         width: min(37%, 258px);
     }
 
+    .benefits .membership-benefit > .membership-illustration:first-child {
+        width: min(27.3%, 234.78px);
+    }
+
     .benefits aside > .shipping-illustration {
         right: clamp(12px, 14.453vw, 111px);
         width: min(34%, 231px);
@@ -513,12 +694,5 @@
         display: grid;
         justify-content: start;
         min-height: 58px;
-    }
-}
-
-@media screen and (max-width: 768px) and (hover: none) {
-    .product-card .product-media .product-actions {
-        opacity: 1;
-        transition: none;
     }
 }

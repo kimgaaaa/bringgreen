@@ -2770,6 +2770,13 @@ body > footer {
     margin-top: 139px;
 }
 
+.product-actions-trigger,
+.site-menu-search,
+.site-menu-search-form,
+.site-menu-close--outside {
+    display: none;
+}
+
 .product-media > .product-actions {
     position: absolute;
     inset: auto 0 10px;

@@ -52,11 +52,24 @@
     <dialog class="site-menu" id="site-menu" aria-label="사이트 메뉴">
         <div class="site-menu-panel">
             <div class="site-menu-header">
+                <button class="site-menu-search icon-button" type="button" aria-label="상품 검색" aria-expanded="false" aria-controls="site-menu-search-form">
+                    <img src="./images/icons/search.svg" alt="">
+                </button>
                 <a href="./index.html" class="site-menu-logo">
                     <img src="./images/logo/bringgreen-logo.png" alt="BRINGGREEN">
                 </a>
                 <button class="site-menu-close" type="button" aria-label="메뉴 닫기" autofocus></button>
             </div>
+            <form class="site-menu-search-form" id="site-menu-search-form" role="search" aria-label="상품 검색" inert>
+                <div class="site-menu-search-clip">
+                    <div class="site-menu-search-field">
+                        <input type="search" aria-label="검색어" placeholder="어떤 제품을 찾고 계신가요?">
+                        <button class="icon-button" type="submit" aria-label="검색어 제출">
+                            <img src="./images/icons/search.svg" alt="">
+                        </button>
+                    </div>
+                </div>
+            </form>
             <nav aria-label="주 메뉴">
                 <ul class="site-menu-list">
                     <li><a href="#">BRAND</a></li>
@@ -69,12 +82,13 @@
                 </ul>
             </nav>
         </div>
+        <button class="site-menu-close site-menu-close--outside" type="button" aria-label="메뉴 닫기"></button>
     </dialog>
     <main>
         <section class="hero swiper" data-node-id="166:894" aria-label="브링그린 메인 배너">
             <div class="swiper-wrapper">
                 <article class="hero-slide--blue-bean hero-slide swiper-slide" data-node-id="166:864">
-                    <div data-layout="7">
+                    <div class="hero-artwork-clip" data-layout="7">
                         <picture class="hero-artwork">
                             <source media="(max-width: 768px)" srcset="./images/hero/hero-blue-bean-mobile.png">
                             <img alt="" src="./images/hero/hero-blue-bean.png" data-layout="8">
@@ -221,6 +235,7 @@
                                 <div class="product-hover" data-node-id="113:174">
                                     <img alt="" src="./images/products/best-tea-tree-toner-hover.png" loading="lazy" data-layout="33">
                                 </div>
+                                <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                 <div class="product-actions" data-node-id="166:733">
                                     <button class="icon-button" type="button" aria-pressed="false" aria-label="찜" data-layout="34">
                                         <img src="./images/icons/like.svg" alt="">
@@ -254,6 +269,7 @@
                                 <div class="product-hover" data-node-id="113:192">
                                     <img src="./images/products/best-bamboo-lip-hover.png" alt="" loading="lazy" data-layout="39">
                                 </div>
+                                <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                 <div class="product-actions">
                                     <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                         <img src="./images/icons/like.svg" alt="">
@@ -284,6 +300,7 @@
                                 <div class="product-hover" data-node-id="113:210">
                                     <img src="./images/products/best-super-lemon-pack-hover.png" alt="" loading="lazy" data-layout="41">
                                 </div>
+                                <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                 <div class="product-actions">
                                     <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                         <img src="./images/icons/like.svg" alt="">
@@ -314,6 +331,7 @@
                                 <div class="product-hover" data-node-id="113:228">
                                     <img src="./images/products/best-aloe-gel-hover.png" alt="" loading="lazy" data-layout="43">
                                 </div>
+                                <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                 <div class="product-actions">
                                     <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                         <img src="./images/icons/like.svg" alt="">
@@ -344,6 +362,7 @@
                                 <div class="product-hover" data-node-id="113:246">
                                     <img src="./images/products/best-tea-tree-cleanser-hover.png" alt="" loading="lazy" data-layout="45">
                                 </div>
+                                <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                 <div class="product-actions">
                                     <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                         <img src="./images/icons/like.svg" alt="">
@@ -402,6 +421,7 @@
                                             <div class="product-hover" data-node-id="125:9143">
                                                 <img src="./images/products/arrival-tea-tree-toner-hover.png" alt="" loading="lazy" data-layout="52">
                                             </div>
+                                            <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                             <div class="product-actions">
                                                 <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                                     <img src="./images/icons/like.svg" alt="">
@@ -435,6 +455,7 @@
                                             <div class="product-hover" data-node-id="125:9141">
                                                 <img src="./images/products/arrival-tea-tree-cream-hover.png" alt="" loading="lazy" data-layout="56">
                                             </div>
+                                            <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                             <div class="product-actions">
                                                 <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                                     <img src="./images/icons/like.svg" alt="">
@@ -474,6 +495,7 @@
                                             <div class="product-hover" data-node-id="123:9070">
                                                 <img src="./images/products/arrival-blue-bean-lotion-hover.png" alt="" loading="lazy" data-layout="59">
                                             </div>
+                                            <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                             <div class="product-actions">
                                                 <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                                     <img src="./images/icons/like.svg" alt="">
@@ -504,6 +526,7 @@
                                             <div class="product-hover" data-node-id="123:9068">
                                                 <img src="./images/products/arrival-blue-bean-cream-hover.png" alt="" loading="lazy" data-layout="61">
                                             </div>
+                                            <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                                             <div class="product-actions">
                                                 <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                                     <img src="./images/icons/like.svg" alt="">
@@ -638,6 +661,7 @@
                             <div class="product-hover" data-node-id="144:204">
                                 <img src="./images/products/recommendation-zinc-teca-tone-up-sun-hover.png" alt="" loading="lazy" data-layout="80">
                             </div>
+                            <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                             <div class="product-actions">
                                 <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                     <img src="./images/icons/like.svg" alt="">
@@ -668,6 +692,7 @@
                             <div class="product-hover" data-node-id="144:205">
                                 <img src="./images/products/recommendation-zinc-teca-bb-sun-hover.png" alt="" loading="lazy" data-layout="82">
                             </div>
+                            <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                             <div class="product-actions">
                                 <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                     <img src="./images/icons/like.svg" alt="">
@@ -698,6 +723,7 @@
                             <div class="product-hover" data-node-id="144:207">
                                 <img src="./images/products/recommendation-zinc-teca-spot-gel-hover.png" alt="" loading="lazy" data-layout="84">
                             </div>
+                            <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                             <div class="product-actions">
                                 <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                     <img src="./images/icons/like.svg" alt="">
@@ -728,6 +754,7 @@
                             <div class="product-hover" data-node-id="144:208">
                                 <img src="./images/products/recommendation-blue-bean-hover.png" alt="" loading="lazy" data-layout="86">
                             </div>
+                            <button class="product-actions-trigger" type="button" aria-label="상품 버튼 표시" aria-expanded="false"></button>
                             <div class="product-actions">
                                 <button class="icon-button" type="button" aria-pressed="false" aria-label="찜">
                                     <img src="./images/icons/like.svg" alt="">
