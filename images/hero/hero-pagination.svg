@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="37.7877" height="6.87049" viewBox="0 0 37.7877 6.87049" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id=".hero-pagination">
+<circle id="active" cx="3.43524" cy="3.43524" r="3.43524" fill="#025244"/>
+<circle id="inative" opacity="0.3" cx="18.8938" cy="3.43524" r="3.43524" fill="black" fill-opacity="0.4"/>
+<circle id="inative_2" opacity="0.3" cx="34.3524" cy="3.43524" r="3.43524" fill="black" fill-opacity="0.4"/>
+</g>
+</svg>

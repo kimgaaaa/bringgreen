@@ -1,0 +1,421 @@
+/* TAB (1280px)의 여백과 비율을 태블릿 구간에서 유동적으로 적용한다. */
+@media screen and (min-width: 769px) and (max-width: 1280px) {
+    body {
+        --tab-gutter: clamp(16px, 1.5625vw, 20px);
+        --tab-content: calc(100% - 2 * var(--tab-gutter));
+        --tab-section-space: clamp(76px, 9.375vw, 120px);
+        --tab-heading-space: clamp(28px, 3.125vw, 40px);
+        --tab-card-gap: clamp(12px, 1.5625vw, 20px);
+    }
+
+    .inner {
+        width: var(--tab-content);
+        max-width: 1240px;
+    }
+
+    body > header[data-node-id] {
+        min-height: 70px;
+        padding-inline: clamp(24px, 4.6875vw, 60px);
+    }
+
+    body > header .header-search {
+        inset-inline-end: calc(100% + 12px);
+        top: 50%;
+        width: clamp(0px, calc(45.3125vw - 312px), 360px);
+    }
+
+    .hero {
+        margin-top: 0;
+        --hero-width: min(85.9375vw, 1100px);
+    }
+
+    .hero .hero-slide {
+        aspect-ratio: 1100 / 492;
+        border-radius: clamp(18px, 2.1517vw, 27.542px);
+    }
+
+    .hero .hero-copy {
+        width: 320.17px;
+        max-width: 51%;
+        gap: clamp(12px, 1.614vw, 20.656px);
+    }
+
+    .hero .hero-heading {
+        gap: clamp(7px, 0.915vw, 11.705px);
+    }
+
+    .hero .hero-title {
+        font-size: clamp(23px, 2.34375vw, 30px);
+    }
+
+    .hero .hero-title > p {
+        line-height: normal;
+    }
+
+    .hero .hero-copy > div:last-child {
+        font-size: clamp(13px, 1.328125vw, 17px);
+        white-space: normal;
+    }
+
+    .hero .hero-pagination {
+        bottom: clamp(12px, 1.811vw, 23.18px);
+        gap: 6.9px;
+    }
+
+    .hero .hero-pagination .swiper-pagination-bullet {
+        width: 5.5px;
+        height: 5.5px;
+    }
+
+    .categories {
+        margin-top: clamp(34px, 4.6875vw, 60px);
+    }
+
+    .category-list {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 0;
+        width: min(var(--tab-content), 885px);
+    }
+
+    .category-list > li {
+        grid-column: span 2;
+        min-height: 0;
+    }
+
+    .category-list > li:nth-child(6) {
+        grid-column: 3 / span 2;
+    }
+
+    /* TAB의 셀 기준 좌표를 비율로 적용해 원본 이미지별 위치를 유지한다. */
+    .category-link {
+        display: block;
+        padding: 0;
+    }
+
+    .category-link > p {
+        position: absolute;
+        top: calc(100% * 127 / 177);
+        bottom: auto;
+        translate: -50% 0;
+    }
+
+    .category-list .category-visual {
+        position: absolute;
+        left: var(--tab-category-x, 50%);
+        top: var(--tab-category-y);
+        translate: -50% -50%;
+    }
+
+    .category-toner-skin,
+    .category-mask-pack,
+    .category-trouble-care {
+        --tab-category-y: calc(100% * 66.5 / 177);
+    }
+
+    .category-serum-essence {
+        --tab-category-x: calc(50% + 1px);
+        --tab-category-y: calc(100% * 67.5 / 177);
+    }
+
+    .category-lotion-cream {
+        --tab-category-y: calc(100% * 56.5 / 177);
+    }
+
+    .category-cleanser {
+        --tab-category-x: calc(50% + 0.5px);
+        --tab-category-y: calc(100% * 66 / 177);
+    }
+
+    .category-base-suncare {
+        --tab-category-x: calc(50% + 1px);
+        --tab-category-y: calc(100% * 59.5 / 177);
+    }
+
+    .category-mask-pack {
+        --tab-category-x: calc(50% + 1px);
+    }
+
+    .category-body-care {
+        --tab-category-x: calc(50% - 2px);
+        --tab-category-y: calc(100% * 64.5 / 177);
+    }
+
+    .best-items {
+        margin-top: clamp(68px, 7.8125vw, 100px);
+    }
+
+    .best-items .section-heading {
+        margin-bottom: var(--tab-heading-space);
+    }
+
+    .best-items .carousel-shell,
+    .reviews .review-carousel {
+        position: relative;
+        display: block;
+        width: var(--tab-content);
+        max-width: 1240px;
+    }
+
+    .best-items .best-carousel,
+    .reviews .review-slider,
+    .new-arrivals .arrival-carousel {
+        max-width: none;
+    }
+
+    .best-carousel:not(.swiper-initialized) .swiper-slide {
+        width: clamp(158px, 22.265625vw, 285px);
+    }
+
+    :is(.best-items, .new-arrivals, .recommendation) .product-card .product-info {
+        min-height: 164px;
+        gap: 4px;
+    }
+
+    :is(.best-items, .new-arrivals, .recommendation) .product-info .product-title {
+        margin-top: 2px;
+    }
+
+    .best-items .carousel-shell > button,
+    .reviews .review-carousel > button {
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        translate: 0 -50%;
+    }
+
+    .best-items .carousel-prev,
+    .reviews .review-prev {
+        inset-inline-start: 0;
+    }
+
+    .best-items .carousel-next,
+    .reviews .review-next {
+        inset-inline-end: 0;
+    }
+
+    .new-arrivals,
+    .recommendation,
+    .skincare-lines,
+    .events,
+    .reviews,
+    .benefits {
+        margin-top: var(--tab-section-space);
+    }
+
+    .new-arrivals,
+    .skincare-lines,
+    .reviews {
+        gap: var(--tab-heading-space);
+    }
+
+    .arrival-carousel .new-arrivals-layout {
+        grid-template-columns: minmax(0, 630fr) minmax(0, 590fr);
+        gap: var(--tab-card-gap);
+    }
+
+    .new-arrivals-featured {
+        aspect-ratio: 630 / 504;
+        overflow: hidden;
+    }
+
+    .new-arrivals-layout:not(.new-arrivals-layout--page-02) .new-arrivals-featured img {
+        height: 110%;
+        left: -8.67%;
+        top: -7.5%;
+        width: 117.33%;
+    }
+
+    .new-arrivals-product-list,
+    .event-list {
+        gap: var(--tab-card-gap);
+    }
+
+    .new-arrivals-products {
+        padding-bottom: 0;
+    }
+
+    .arrival-shell .carousel-pagination {
+        position: static;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .recommendation {
+        padding-block: clamp(58px, 7.03125vw, 90px);
+    }
+
+    .recommendation-layout {
+        grid-template-columns: clamp(166px, 14.921875vw, 191px) minmax(0, 1fr);
+        gap: clamp(22px, 7.34375vw, 94px);
+        width: calc(100% - var(--tab-gutter));
+        max-width: 1260px;
+        margin-inline: var(--tab-gutter) 0;
+        margin-top: var(--tab-heading-space);
+    }
+
+    .recommendation-products {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: clamp(210px, 22.265625vw, 285px);
+        gap: var(--tab-card-gap);
+        align-items: start;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+    }
+
+    .recommendation-products .product-card {
+        scroll-snap-align: start;
+    }
+
+    .recommendation .recommendation-navigation {
+        margin-top: 12px;
+    }
+
+    .recommendation .concern-tab-list .tab > p {
+        font-size: clamp(14px, 1.25vw, 16px);
+    }
+
+    .skincare-lines .skincare-line-list {
+        gap: clamp(12px, 1.2875vw, 16.48px);
+    }
+
+    .line-card {
+        border-radius: 12.359px;
+    }
+
+    .skincare-lines .line-title {
+        bottom: clamp(58px, 5.46875vw, 70px);
+        font-size: clamp(15px, 1.5625vw, 20px);
+    }
+
+    .skincare-lines .line-description {
+        right: calc(7% + 69px);
+        bottom: clamp(19px, 2.34375vw, 30px);
+        font-size: clamp(11px, 1.015625vw, 13px);
+        word-break: keep-all;
+    }
+
+    .skincare-lines .line-card .more-label {
+        bottom: clamp(19px, 2.34375vw, 30px);
+        height: clamp(23px, 2.265625vw, 29px);
+        padding-inline: clamp(8px, 1.015625vw, 13px);
+    }
+
+    .event-list {
+        margin-top: var(--tab-heading-space);
+    }
+
+    .event-card .event-card-content {
+        left: 3.5%;
+        max-width: 54%;
+        gap: clamp(10px, 2.34375vw, 30px);
+    }
+
+    .event-card .event-headline,
+    .event-card--olive-young .event-headline-intro {
+        gap: clamp(4px, 0.9375vw, 12px);
+    }
+
+    .event-card .event-text {
+        gap: clamp(5px, 0.859375vw, 11px);
+    }
+
+    .event-card .event-text > div:first-child {
+        font-size: clamp(10px, 1.25vw, 16px);
+    }
+
+    .event-card .event-headline p {
+        font-size: clamp(16px, 2.34375vw, 30px);
+    }
+
+    .event-card--super-lemon .event-headline > div {
+        width: auto;
+    }
+
+    .event-card .more-label {
+        min-width: 0;
+        height: clamp(23px, 2.734375vw, 35px);
+        padding-inline: clamp(9px, 1.40625vw, 18px);
+    }
+
+    .reviews .review-card .review-photo {
+        aspect-ratio: 400 / 361;
+    }
+
+    .benefits > aside,
+    .benefits .membership-benefit,
+    .benefits .shipping-benefit {
+        min-height: 236px;
+        padding-inline: clamp(18px, 4.6875vw, 60px) 47%;
+    }
+
+    .benefits aside > .membership-illustration,
+    .benefits aside > .shipping-illustration {
+        right: clamp(12px, 3.671875vw, 47px);
+        width: min(37%, 231px);
+    }
+
+    .benefits aside > .membership-illustration {
+        right: clamp(12px, 1.25vw, 16px);
+        width: min(41%, 258px);
+    }
+
+    .benefits .membership-benefit > p:first-of-type,
+    .benefits .shipping-benefit > div:not(:first-child) {
+        font-size: clamp(18px, 2.34375vw, 30px);
+    }
+
+    .benefits .membership-benefit > div:not(:first-child),
+    .benefits .shipping-benefit > p {
+        font-size: clamp(13px, 1.328125vw, 17px);
+        word-break: keep-all;
+    }
+
+    body > footer {
+        min-height: 287px;
+        margin-top: var(--tab-section-space);
+    }
+
+    body > footer p {
+        white-space: normal;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1060px) {
+    body > header .header-search {
+        inset-inline-end: 0;
+        top: calc(100% + 38px);
+        width: min(360px, calc(100vw - 80px));
+    }
+
+    .event-card .event-headline p {
+        font-size: clamp(15px, 1.98vw, 21px);
+    }
+
+    .skincare-lines .line-description {
+        right: 7%;
+        bottom: 46px;
+    }
+
+    .skincare-lines .line-title {
+        bottom: 76px;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1280px) and (hover: none) {
+    .product-card .product-media .product-actions {
+        opacity: 1;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 850px) {
+    .reviews .review-card .review-meta {
+        display: grid;
+        justify-content: start;
+    }
+
+    .reviews .review-description > p:first-child {
+        min-block-size: 2lh;
+    }
+}

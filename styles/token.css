@@ -1,0 +1,40 @@
+/* Figma 변수와 PC 콘텐츠 폭 */
+:root {
+    --content-width: 1200px;
+    --font-body: "Pretendard Variable", sans-serif;
+    --font-heading: "Beiruti", sans-serif;
+    --font-price: "Montserrat", sans-serif;
+    --text-body-lg: 17px;
+    --tracking-korean: -0.38px;
+    --acolor-zinc-3-bg: #c8f0ed;
+    --body-default: #3f3f3f;
+    --body-description: #5a5959;
+    --body-disabled: #9c9c9c;
+    --body-link: #5a5959;
+    --button-stroke-select: #454545;
+    --color-aloe: #40cf8c;
+    --color-aloe-bg: #e5fff2;
+    --color-bamboo: #30ce00;
+    --color-bamboo-bg: #e8f8ff;
+    --color-blue-bean: #6376c3;
+    --color-blue-bean-bg: #dcefff;
+    --color-lemon: #ead33d;
+    --color-lemon-bg: #fffbe6;
+    --color-lemon-bold: #1a892f;
+    --color-olive: #71a80e;
+    --color-secondary-bold: #3dc4bb;
+    --color-tea-tree: #f6528e;
+    --color-tea-tree-bg: #eafff8;
+    --color-zinc-1: #12baff;
+    --color-zinc-1-bg: #d0f0fd;
+    --color-zinc-2: #ff9a4f;
+    --color-zinc-2-bg: #faede4;
+    --color-zinc-3: #18b1a8;
+    --icon-white: white;
+    --on-color-description: #5a5959;
+    --on-color-text: white;
+    --secondary-900: #194848;
+    --surface-subtle: #fafafa;
+    --surface-white: white;
+    --title-h1: 30px;
+}
