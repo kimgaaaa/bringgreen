@@ -76,13 +76,17 @@
     }
 
     .site-menu .site-menu-header {
-        grid-template-columns: 44px minmax(0, 1fr);
+        /* 좌우 44px 균형 공간으로 검색 아이콘 유무와 무관하게 로고를 정확히 중앙에 고정한다. */
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
         min-height: 44px;
         margin-bottom: 20px;
     }
 
     .site-menu .site-menu-logo {
-        justify-self: end;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        max-width: 100%;
     }
 
     .site-menu .site-menu-logo img {
